@@ -1,0 +1,3611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e50914">
+<title>N7 Company | CRM Intelligence</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Inter,Arial,sans-serif;
+}
+
+:root{
+    --red:#e50914;
+    --red2:#ff2633;
+    --red-dark:#8b0008;
+    --black:#080808;
+    --black2:#101010;
+    --card:#151515;
+    --card2:#1c1c1c;
+    --line:#292929;
+    --white:#fff;
+    --muted:#929292;
+    --green:#20c66b;
+    --yellow:#f5b942;
+    --blue:#4d9cff;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--black);
+    color:var(--white);
+    min-height:100vh;
+}
+
+button,input,select,textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.app{
+    min-height:100vh;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    width:260px;
+    background:#0b0b0b;
+    border-right:1px solid var(--line);
+    padding:18px 14px;
+    z-index:100;
+    overflow-y:auto;
+    transition:.3s;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:8px 8px 25px;
+}
+
+.logo-box{
+    width:45px;
+    height:45px;
+    border-radius:13px;
+    background:linear-gradient(135deg,var(--red),#780008);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:17px;
+    font-weight:900;
+    box-shadow:0 8px 25px rgba(229,9,20,.25);
+}
+
+.logo strong{
+    display:block;
+    font-size:18px;
+}
+
+.logo span{
+    color:var(--muted);
+    font-size:10px;
+}
+
+.menu-title{
+    color:#666;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:1.4px;
+    margin:19px 10px 7px;
+}
+
+.menu button{
+    width:100%;
+    border:0;
+    background:transparent;
+    color:#999;
+    padding:12px;
+    border-radius:10px;
+    text-align:left;
+    margin-bottom:3px;
+    transition:.2s;
+}
+
+.menu button:hover{
+    background:#191919;
+    color:white;
+}
+
+.menu button.active{
+    background:linear-gradient(90deg,rgba(229,9,20,.2),transparent);
+    color:white;
+    border-left:3px solid var(--red);
+}
+
+/* ================= MAIN ================= */
+
+.main{
+    margin-left:260px;
+    min-height:100vh;
+}
+
+.topbar{
+    height:70px;
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(10,10,10,.94);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+}
+
+.top-title{
+    font-size:18px;
+    font-weight:800;
+}
+
+.top-actions{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.icon-btn{
+    width:40px;
+    height:40px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--card);
+    color:white;
+}
+
+.avatar{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:var(--red);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:900;
+}
+
+.mobile-menu{
+    display:none;
+    margin-right:10px;
+}
+
+.content{
+    padding:28px;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+/* ================= GENERAL ================= */
+
+.page-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:22px;
+}
+
+.page-header h1,
+.page-header h2{
+    font-size:25px;
+}
+
+.page-header p{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:5px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:18px;
+}
+
+.card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:15px;
+    padding:19px;
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+
+.metric-card{
+    position:relative;
+    overflow:hidden;
+}
+
+.metric-card:after{
+    content:"";
+    position:absolute;
+    width:80px;
+    height:80px;
+    background:var(--red);
+    opacity:.08;
+    right:-30px;
+    bottom:-30px;
+    border-radius:50%;
+}
+
+.metric-label{
+    color:var(--muted);
+    font-size:12px;
+}
+
+.metric-value{
+    font-size:27px;
+    font-weight:900;
+    margin-top:13px;
+}
+
+.metric-sub{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:7px;
+}
+
+.green{
+    color:var(--green)!important;
+}
+
+.red{
+    color:var(--red)!important;
+}
+
+.yellow{
+    color:var(--yellow)!important;
+}
+
+.blue{
+    color:var(--blue)!important;
+}
+
+.grid-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.grid-3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.card-title{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:17px;
+}
+
+.card-title h3{
+    font-size:15px;
+}
+
+.muted{
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn{
+    border:0;
+    background:var(--red);
+    color:white;
+    border-radius:9px;
+    padding:10px 15px;
+    font-weight:800;
+    transition:.2s;
+}
+
+.btn:hover{
+    background:var(--red2);
+    transform:translateY(-1px);
+}
+
+.btn-secondary{
+    background:#222;
+    border:1px solid var(--line);
+}
+
+.btn-danger{
+    background:#321013;
+    color:#ff6870;
+    border:1px solid #54151a;
+}
+
+.btn-success{
+    background:#10341f;
+    color:#57df91;
+    border:1px solid #195a34;
+}
+
+.btn-small{
+    padding:7px 10px;
+    font-size:11px;
+}
+
+.actions{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+}
+
+/* ================= TABLE ================= */
+
+.table-wrap{
+    width:100%;
+    overflow:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:750px;
+}
+
+th{
+    text-align:left;
+    padding:12px;
+    color:#777;
+    font-size:10px;
+    text-transform:uppercase;
+    border-bottom:1px solid var(--line);
+}
+
+td{
+    padding:13px 12px;
+    border-bottom:1px solid #202020;
+    font-size:13px;
+}
+
+tr:hover td{
+    background:#181818;
+}
+
+.badge{
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:700;
+}
+
+.badge.green{
+    background:#10331f;
+    color:#57dc8b;
+}
+
+.badge.red{
+    background:#351013;
+    color:#ff6d75;
+}
+
+.badge.yellow{
+    background:#3b2d0c;
+    color:#f5c45e;
+}
+
+.badge.blue{
+    background:#102947;
+    color:#66aaff;
+}
+
+/* ================= FORM ================= */
+
+.input,
+select,
+textarea{
+    width:100%;
+    background:#0d0d0d;
+    color:white;
+    border:1px solid #303030;
+    border-radius:9px;
+    padding:11px 12px;
+    outline:none;
+}
+
+.input:focus,
+select:focus,
+textarea:focus{
+    border-color:var(--red);
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:13px;
+}
+
+.form-group{
+    margin-bottom:13px;
+}
+
+.form-group.full{
+    grid-column:1/-1;
+}
+
+.form-group label{
+    display:block;
+    color:#aaa;
+    font-size:11px;
+    margin-bottom:6px;
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.82);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    z-index:500;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:100%;
+    max-width:560px;
+    max-height:92vh;
+    overflow:auto;
+    background:#151515;
+    border:1px solid #333;
+    border-radius:17px;
+    padding:22px;
+    box-shadow:0 30px 100px rgba(0,0,0,.6);
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.modal-header h3{
+    font-size:18px;
+}
+
+.modal-header button{
+    border:0;
+    background:transparent;
+    color:#888;
+    font-size:26px;
+}
+
+.modal-footer{
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:18px;
+}
+
+/* ================= DASHBOARD ================= */
+
+.welcome{
+    margin-bottom:23px;
+}
+
+.welcome h1{
+    font-size:28px;
+}
+
+.welcome p{
+    color:var(--muted);
+    margin-top:5px;
+}
+
+.today-box{
+    background:linear-gradient(135deg,#23090b,#120909);
+    border:1px solid #491317;
+}
+
+.today-title{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:17px;
+}
+
+.today-title h3{
+    font-size:17px;
+}
+
+.live{
+    background:#351013;
+    color:#ff6b73;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:800;
+}
+
+.daily-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:10px;
+}
+
+.daily-item{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:11px;
+    padding:13px;
+}
+
+.daily-item span{
+    display:block;
+    color:#888;
+    font-size:10px;
+}
+
+.daily-item strong{
+    display:block;
+    margin-top:7px;
+    font-size:18px;
+}
+
+/* ================= CHART ================= */
+
+.chart{
+    height:250px;
+    display:flex;
+    align-items:flex-end;
+    gap:9px;
+    padding-top:20px;
+}
+
+.bar-wrap{
+    flex:1;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    align-items:center;
+    gap:7px;
+}
+
+.bar{
+    width:70%;
+    max-width:45px;
+    min-height:4px;
+    border-radius:6px 6px 2px 2px;
+    background:linear-gradient(to top,var(--red-dark),var(--red));
+}
+
+.bar-label{
+    color:#777;
+    font-size:9px;
+}
+
+.bar-value{
+    font-size:9px;
+    color:#aaa;
+}
+
+/* ================= SEARCH ================= */
+
+.search{
+    max-width:300px;
+}
+
+/* ================= WHATSAPP ================= */
+
+.whatsapp{
+    background:#123820;
+    color:#54dd88;
+    border:1px solid #1d5a34;
+}
+
+.whatsapp:hover{
+    background:#18512d;
+}
+
+/* ================= FLOATING ACTION ================= */
+
+.fab{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    width:58px;
+    height:58px;
+    border:0;
+    border-radius:50%;
+    background:var(--red);
+    color:white;
+    font-size:25px;
+    box-shadow:0 12px 35px rgba(229,9,20,.4);
+    z-index:150;
+}
+
+.fab-menu{
+    position:fixed;
+    right:22px;
+    bottom:88px;
+    display:none;
+    flex-direction:column;
+    gap:8px;
+    z-index:150;
+}
+
+.fab-menu.show{
+    display:flex;
+}
+
+.fab-action{
+    background:#1b1b1b;
+    color:white;
+    border:1px solid #333;
+    padding:10px 13px;
+    border-radius:9px;
+    font-size:11px;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+/* ================= CALENDAR ================= */
+
+.calendar-wrap{
+    overflow:auto;
+}
+
+.calendar{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:5px;
+    min-width:700px;
+}
+
+.calendar-head{
+    color:#777;
+    text-align:center;
+    padding:8px;
+    font-size:10px;
+}
+
+.day{
+    min-height:105px;
+    border:1px solid var(--line);
+    background:#0e0e0e;
+    border-radius:9px;
+    padding:8px;
+}
+
+.day.today{
+    border-color:var(--red);
+}
+
+.day-number{
+    color:#aaa;
+    font-size:11px;
+}
+
+.event{
+    margin-top:6px;
+    background:#260e10;
+    border-left:3px solid var(--red);
+    border-radius:5px;
+    padding:6px;
+    font-size:9px;
+}
+
+/* ================= FUNNEL ================= */
+
+.funnel{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+.funnel-item{
+    padding:17px;
+    border-radius:12px;
+    background:#101010;
+    border:1px solid var(--line);
+    text-align:center;
+}
+
+.funnel-item strong{
+    display:block;
+    font-size:23px;
+    margin-bottom:5px;
+}
+
+.funnel-item span{
+    color:#888;
+    font-size:10px;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:1050px){
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .daily-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .grid-3{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        transform:translateX(-100%);
+        width:270px;
+    }
+
+    .sidebar.open{
+        transform:translateX(0);
+    }
+
+    .main{
+        margin-left:0;
+    }
+
+    .mobile-menu{
+        display:block;
+    }
+
+    .topbar{
+        padding:0 14px;
+    }
+
+    .content{
+        padding:16px 12px 90px;
+    }
+
+    .cards{
+        grid-template-columns:1fr 1fr;
+        gap:9px;
+    }
+
+    .card{
+        padding:14px;
+        border-radius:13px;
+    }
+
+    .metric-value{
+        font-size:20px;
+    }
+
+    .grid-2{
+        grid-template-columns:1fr;
+    }
+
+    .daily-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .funnel{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .page-header{
+        align-items:flex-start;
+    }
+
+    .page-header h1,
+    .page-header h2{
+        font-size:21px;
+    }
+
+    .page-header .btn{
+        white-space:nowrap;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-group.full{
+        grid-column:auto;
+    }
+
+    .search{
+        max-width:100%;
+        margin-bottom:10px;
+    }
+
+    .top-title{
+        font-size:15px;
+    }
+}
+
+@media(max-width:420px){
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .daily-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .daily-item strong{
+        font-size:16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        <div class="logo-box">N7</div>
+        <div>
+            <strong>N7 Company</strong>
+            <span>CRM Intelligence</span>
+        </div>
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-title">Principal</div>
+        <button class="active" onclick="showPage('dashboard',this)">▣ Dashboard</button>
+
+        <div class="menu-title">Clientes</div>
+        <button onclick="showPage('clientes',this)">♙ Clientes</button>
+        <button onclick="showPage('contratos',this)">▤ Contratos</button>
+
+        <div class="menu-title">Conteúdo</div>
+        <button onclick="showPage('conteudo',this)">▦ Calendário</button>
+        <button onclick="showPage('aprovacoes',this)">✓ Aprovações</button>
+
+        <div class="menu-title">Marketing</div>
+        <button onclick="showPage('trafego',this)">◉ Tráfego</button>
+        <button onclick="showPage('performance',this)">◈ Performance</button>
+        <button onclick="showPage('vendas',this)">↗ Vendas & CRM</button>
+
+        <div class="menu-title">Gestão</div>
+        <button onclick="showPage('relatorios',this)">▤ Relatórios</button>
+        <button onclick="showPage('financeiro',this)">R$ Financeiro</button>
+
+    </div>
+</aside>
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+<header class="topbar">
+
+    <div style="display:flex;align-items:center">
+
+        <button class="icon-btn mobile-menu" onclick="toggleSidebar()">☰</button>
+
+        <div class="top-title" id="topTitle">Dashboard</div>
+
+    </div>
+
+    <div class="top-actions">
+
+        <button class="icon-btn" onclick="backupData()" title="Backup">↓</button>
+
+        <div class="avatar">N7</div>
+
+    </div>
+
+</header>
+
+<div class="content">
+
+<!-- ========================================================= -->
+<!-- DASHBOARD -->
+<!-- ========================================================= -->
+
+<section id="dashboard" class="page active">
+
+    <div class="welcome">
+        <h1>Olá, N7 👋</h1>
+        <p>Controle central da sua operação de marketing.</p>
+    </div>
+
+    <!-- RESULTADOS DE HOJE -->
+
+    <div class="card today-box">
+
+        <div class="today-title">
+            <h3>⚡ Resultados de hoje</h3>
+            <span class="live">● AO VIVO</span>
+        </div>
+
+        <div class="daily-grid">
+
+            <div class="daily-item">
+                <span>Investimento</span>
+                <strong id="todayInvest">R$ 0,00</strong>
+            </div>
+
+            <div class="daily-item">
+                <span>Leads</span>
+                <strong id="todayLeads">0</strong>
+            </div>
+
+            <div class="daily-item">
+                <span>Vendas</span>
+                <strong id="todaySales">0</strong>
+            </div>
+
+            <div class="daily-item">
+                <span>Faturamento</span>
+                <strong id="todayRevenue">R$ 0,00</strong>
+            </div>
+
+            <div class="daily-item">
+                <span>ROAS</span>
+                <strong id="todayROAS">0,00x</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="cards">
+
+        <div class="card metric-card">
+            <div class="metric-label">Clientes ativos</div>
+            <div class="metric-value" id="dashClientes">0</div>
+            <div class="metric-sub green">base ativa</div>
+        </div>
+
+        <div class="card metric-card">
+            <div class="metric-label">Receita mensal</div>
+            <div class="metric-value" id="dashReceita">R$ 0,00</div>
+            <div class="metric-sub green">contratos ativos</div>
+        </div>
+
+        <div class="card metric-card">
+            <div class="metric-label">Leads totais</div>
+            <div class="metric-value" id="dashLeads">0</div>
+            <div class="metric-sub blue">CRM</div>
+        </div>
+
+        <div class="card metric-card">
+            <div class="metric-label">Faturamento</div>
+            <div class="metric-value" id="dashVendas">R$ 0,00</div>
+            <div class="metric-sub green">vendas realizadas</div>
+        </div>
+
+    </div>
+
+    <div class="grid-2">
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Receita mensal</h3>
+                <span class="muted">últimos meses</span>
+            </div>
+
+            <div class="chart" id="revenueChart"></div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Últimos clientes</h3>
+                <span class="muted" id="clientCount">0</span>
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Plano</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="dashboardClients"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- CLIENTES -->
+<!-- ========================================================= -->
+
+<section id="clientes" class="page">
+
+    <div class="page-header">
+
+        <div>
+            <h2>Clientes</h2>
+            <p>Central de clientes da N7 Company.</p>
+        </div>
+
+        <button class="btn" onclick="openModal('clienteModal')">
+            + Novo cliente
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <input
+            class="input search"
+            id="clientSearch"
+            placeholder="🔎 Buscar cliente..."
+            oninput="renderClientes()"
+        >
+
+        <br><br>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Empresa</th>
+                        <th>WhatsApp</th>
+                        <th>Plano</th>
+                        <th>Mensalidade</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="clientesTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- CONTRATOS -->
+<!-- ========================================================= -->
+
+<section id="contratos" class="page">
+
+    <div class="page-header">
+
+        <div>
+            <h2>Contratos</h2>
+            <p>Controle dos contratos e valores recorrentes.</p>
+        </div>
+
+        <button class="btn" onclick="openModal('contratoModal')">
+            + Novo contrato
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Início</th>
+                        <th>Vencimento</th>
+                        <th>Valor</th>
+                        <th>Status</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+
+                <tbody id="contratosTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- CALENDÁRIO -->
+<!-- ========================================================= -->
+
+<section id="conteudo" class="page">
+
+    <div class="page-header">
+
+        <div>
+            <h2>Calendário de Conteúdo</h2>
+            <p>Organize suas publicações.</p>
+        </div>
+
+        <button class="btn" onclick="openModal('conteudoModal')">
+            + Nova publicação
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <div class="calendar-wrap">
+
+            <div class="calendar">
+
+                <div class="calendar-head">DOM</div>
+                <div class="calendar-head">SEG</div>
+                <div class="calendar-head">TER</div>
+                <div class="calendar-head">QUA</div>
+                <div class="calendar-head">QUI</div>
+                <div class="calendar-head">SEX</div>
+                <div class="calendar-head">SÁB</div>
+
+                <div id="calendarDays" style="display:contents"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- APROVAÇÕES -->
+<!-- ========================================================= -->
+
+<section id="aprovacoes" class="page">
+
+    <div class="page-header">
+
+        <div>
+            <h2>Aprovações</h2>
+            <p>Conteúdos aguardando aprovação.</p>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Conteúdo</th>
+                        <th>Data</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="aprovacoesTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- TRÁFEGO -->
+<!-- ========================================================= -->
+
+<section id="trafego" class="page">
+
+    <div class="page-header">
+
+        <div>
+            <h2>Tráfego Pago</h2>
+            <p>Registre o investimento diário das campanhas.</p>
+        </div>
+
+        <button class="btn" onclick="openModal('trafegoModal')">
+            + Lançar tráfego
+        </button>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="metric-label">Investimento</div>
+            <div class="metric-value" id="trafInvest">R$ 0,00</div>
+        </div>
+
+        <div class="card">
+            <div class="metric-label">Leads</div>
+            <div class="metric-value" id="trafLeads">0</div>
+        </div>
+
+        <div class="card">
+            <div class="metric-label">CPL</div>
+            <div class="metric-value" id="trafCPL">R$ 0,00</div>
+        </div>
+
+        <div class="card">
+            <div class="metric-label">ROAS</div>
+            <div class="metric-value" id="trafROAS">0,00x</div>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Campanha</th>
+                        <th>Cliente</th>
+                        <th>Investimento</th>
+                        <th>Leads</th>
+                        <th>CPL</th>
+                        <th>Faturamento</th>
+                        <th>ROAS</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+
+                <tbody id="trafegoTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- PERFORMANCE -->
+<!-- ========================================================= -->
+
+<section id="performance" class="page">
+
+    <div class="page-header">
+
+        <div>
+            <h2>Performance de Marketing</h2>
+            <p>Visão estratégica dos resultados.</p>
+        </div>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card metric-card">
+            <div class="metric-label">Investimento hoje</div>
+            <div class="metric-value" id="perfInvestDia">R$ 0,00</div>
+        </div>
+
+        <div class="card metric-card">
+            <div class="metric-label">Leads hoje</div>
+            <div class="metric-value" id="perfLeadsDia">0</div>
+        </div>
+
+        <div class="card metric-card">
+            <div class="metric-label">Vendas hoje</div>
+            <div class="metric-value" id="perfVendasDia">0</div>
+        </div>
+
+        <div class="card metric-card">
+            <div class="metric-label">Faturamento hoje</div>
+            <div class="metric-value green" id="perfFatDia">R$ 0,00</div>
+        </div>
+
+    </div>
+
+    <div class="grid-3">
+
+        <div class="card">
+            <div class="metric-label">CPL hoje</div>
+            <div class="metric-value" id="perfCPLDia">R$ 0,00</div>
+        </div>
+
+        <div class="card">
+            <div class="metric-label">Conversão</div>
+            <div class="metric-value" id="perfConversaoDia">0%</div>
+        </div>
+
+        <div class="card">
+            <div class="metric-label">Ticket médio</div>
+            <div class="metric-value" id="perfTicketDia">R$ 0,00</div>
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="card">
+
+        <div class="card-title">
+            <h3>Funil de hoje</h3>
+        </div>
+
+        <div class="funnel">
+
+            <div class="funnel-item">
+                <strong id="funilLeads">0</strong>
+                <span>Leads</span>
+            </div>
+
+            <div class="funnel-item">
+                <strong id="funilPropostas">0</strong>
+                <span>Propostas</span>
+            </div>
+
+            <div class="funnel-item">
+                <strong id="funilVendas">0</strong>
+                <span>Vendas</span>
+            </div>
+
+            <div class="funnel-item">
+                <strong id="funilFaturamento">R$ 0</strong>
+                <span>Faturamento</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="card">
+
+        <h3 style="margin-bottom:10px">Análise automática</h3>
+
+        <div id="performanceSummary" style="line-height:1.9;color:#aaa"></div>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- VENDAS CRM -->
+<!-- ========================================================= -->
+
+<section id="vendas" class="page">
+
+    <div class="page-header">
+
+        <div>
+            <h2>Vendas & CRM</h2>
+            <p>Leads, follow-up e vendas.</p>
+        </div>
+
+        <button class="btn" onclick="openModal('leadModal')">
+            + Novo lead
+        </button>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="metric-label">Leads</div>
+            <div class="metric-value" id="salesLeads">0</div>
+        </div>
+
+        <div class="card">
+            <div class="metric-label">Propostas</div>
+            <div class="metric-value" id="salesPropostas">0</div>
+        </div>
+
+        <div class="card">
+            <div class="metric-label">Vendas</div>
+            <div class="metric-value" id="salesQtd">0</div>
+        </div>
+
+        <div class="card">
+            <div class="metric-label">Faturamento</div>
+            <div class="metric-value green" id="salesTotal">R$ 0,00</div>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <input
+            class="input search"
+            id="leadSearch"
+            placeholder="🔎 Buscar lead..."
+            oninput="renderLeads()"
+        >
+
+        <br><br>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Lead</th>
+                        <th>WhatsApp</th>
+                        <th>Interesse</th>
+                        <th>Status</th>
+                        <th>Follow-up</th>
+                        <th>Valor</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="leadsTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- RELATÓRIOS -->
+<!-- ========================================================= -->
+
+<section id="relatorios" class="page">
+
+    <div class="page-header">
+
+        <div>
+            <h2>Relatórios</h2>
+            <p>Resumo completo da operação.</p>
+        </div>
+
+        <button class="btn" onclick="gerarRelatorio()">
+            Atualizar relatório
+        </button>
+
+    </div>
+
+    <div class="grid-2">
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Resumo</h3>
+            </div>
+
+            <div id="reportSummary" style="line-height:2;color:#aaa"></div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Dados</h3>
+            </div>
+
+            <p class="muted" style="margin-bottom:15px">
+                Faça backup dos dados para guardar ou transferir.
+            </p>
+
+            <button class="btn" onclick="backupData()">
+                ↓ Exportar backup
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- FINANCEIRO -->
+<!-- ========================================================= -->
+
+<section id="financeiro" class="page">
+
+    <div class="page-header">
+
+        <div>
+            <h2>Financeiro</h2>
+            <p>Recebimentos, pendências e comissões.</p>
+        </div>
+
+        <button class="btn" onclick="openModal('pagamentoModal')">
+            + Novo recebimento
+        </button>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="metric-label">Recebido</div>
+            <div class="metric-value green" id="finRecebido">R$ 0,00</div>
+        </div>
+
+        <div class="card">
+            <div class="metric-label">A receber</div>
+            <div class="metric-value yellow" id="finReceber">R$ 0,00</div>
+        </div>
+
+        <div class="card">
+            <div class="metric-label">Inadimplente</div>
+            <div class="metric-value red" id="finInadimplente">R$ 0,00</div>
+        </div>
+
+        <div class="card">
+            <div class="metric-label">Comissões</div>
+            <div class="metric-value" id="finComissao">R$ 0,00</div>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Cliente</th>
+                        <th>Valor</th>
+                        <th>Vencimento</th>
+                        <th>Status</th>
+                        <th>Comissão</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+
+                <tbody id="financeiroTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+</main>
+</div>
+
+<!-- ========================================================= -->
+<!-- BOTÃO FLUTUANTE -->
+<!-- ========================================================= -->
+
+<button class="fab" onclick="toggleFab()">+</button>
+
+<div class="fab-menu" id="fabMenu">
+
+    <button class="fab-action" onclick="openModal('clienteModal');toggleFab()">👤 Novo cliente</button>
+
+    <button class="fab-action" onclick="openModal('leadModal');toggleFab()">🎯 Novo lead</button>
+
+    <button class="fab-action" onclick="openModal('trafegoModal');toggleFab()">📢 Lançar tráfego</button>
+
+    <button class="fab-action" onclick="openModal('pagamentoModal');toggleFab()">💰 Financeiro</button>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL CLIENTE -->
+<!-- ========================================================= -->
+
+<div class="modal" id="clienteModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+    <h3>Novo cliente</h3>
+    <button onclick="closeModal('clienteModal')">×</button>
+</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Nome</label>
+<input class="input" id="clienteNome" placeholder="Nome do cliente">
+</div>
+
+<div class="form-group">
+<label>Empresa</label>
+<input class="input" id="clienteEmpresa" placeholder="Empresa">
+</div>
+
+<div class="form-group">
+<label>WhatsApp</label>
+<input class="input" id="clienteWhatsapp" placeholder="5562999999999">
+</div>
+
+<div class="form-group">
+<label>Plano</label>
+<select id="clientePlano">
+<option>Plano Básico</option>
+<option>Plano Profissional</option>
+<option>Plano Premium</option>
+<option>Plano Personalizado</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Mensalidade</label>
+<input class="input" id="clienteValor" type="number" step="0.01">
+</div>
+
+<div class="form-group">
+<label>Status</label>
+<select id="clienteStatus">
+<option>Ativo</option>
+<option>Inativo</option>
+<option>Inadimplente</option>
+</select>
+</div>
+
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" onclick="closeModal('clienteModal')">Cancelar</button>
+<button class="btn" onclick="addCliente()">Cadastrar</button>
+</div>
+
+</div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL CONTRATO -->
+<!-- ========================================================= -->
+
+<div class="modal" id="contratoModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+<h3>Novo contrato</h3>
+<button onclick="closeModal('contratoModal')">×</button>
+</div>
+
+<div class="form-group">
+<label>Cliente</label>
+<input class="input" id="contratoCliente">
+</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Início</label>
+<input class="input" id="contratoInicio" type="date">
+</div>
+
+<div class="form-group">
+<label>Vencimento</label>
+<input class="input" id="contratoVencimento" type="date">
+</div>
+
+<div class="form-group">
+<label>Valor</label>
+<input class="input" id="contratoValor" type="number">
+</div>
+
+<div class="form-group">
+<label>Status</label>
+<select id="contratoStatus">
+<option>Ativo</option>
+<option>Encerrado</option>
+<option>Suspenso</option>
+</select>
+</div>
+
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" onclick="closeModal('contratoModal')">Cancelar</button>
+<button class="btn" onclick="addContrato()">Cadastrar</button>
+</div>
+
+</div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL CONTEÚDO -->
+<!-- ========================================================= -->
+
+<div class="modal" id="conteudoModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+<h3>Nova publicação</h3>
+<button onclick="closeModal('conteudoModal')">×</button>
+</div>
+
+<div class="form-group">
+<label>Cliente</label>
+<input class="input" id="postCliente">
+</div>
+
+<div class="form-group">
+<label>Tema</label>
+<input class="input" id="postTema">
+</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Data</label>
+<input class="input" id="postData" type="date">
+</div>
+
+<div class="form-group">
+<label>Status</label>
+<select id="postStatus">
+<option>Em produção</option>
+<option>Aguardando aprovação</option>
+<option>Aprovado</option>
+<option>Publicado</option>
+</select>
+</div>
+
+</div>
+
+<div class="form-group">
+<label>Legenda</label>
+<textarea id="postLegenda" rows="4"></textarea>
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" onclick="closeModal('conteudoModal')">Cancelar</button>
+<button class="btn" onclick="addPost()">Salvar</button>
+</div>
+
+</div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL TRÁFEGO -->
+<!-- ========================================================= -->
+
+<div class="modal" id="trafegoModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+<h3>Lançar tráfego</h3>
+<button onclick="closeModal('trafegoModal')">×</button>
+</div>
+
+<div class="form-group">
+<label>Data do investimento</label>
+<input class="input" id="campData" type="date">
+</div>
+
+<div class="form-group">
+<label>Campanha</label>
+<input class="input" id="campNome" placeholder="Ex: Campanha Leads">
+</div>
+
+<div class="form-group">
+<label>Cliente</label>
+<input class="input" id="campCliente">
+</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Investimento do dia</label>
+<input class="input" id="campInvest" type="number" step="0.01">
+</div>
+
+<div class="form-group">
+<label>Leads gerados</label>
+<input class="input" id="campLeads" type="number">
+</div>
+
+<div class="form-group">
+<label>Faturamento atribuído</label>
+<input class="input" id="campFat" type="number" step="0.01">
+</div>
+
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" onclick="closeModal('trafegoModal')">Cancelar</button>
+<button class="btn" onclick="addCampanha()">Salvar investimento</button>
+</div>
+
+</div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL LEAD -->
+<!-- ========================================================= -->
+
+<div class="modal" id="leadModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+<h3>Novo lead</h3>
+<button onclick="closeModal('leadModal')">×</button>
+</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Data do lead</label>
+<input class="input" id="leadData" type="date">
+</div>
+
+<div class="form-group">
+<label>Nome</label>
+<input class="input" id="leadNome">
+</div>
+
+<div class="form-group">
+<label>WhatsApp</label>
+<input class="input" id="leadWhatsapp" placeholder="5562999999999">
+</div>
+
+<div class="form-group">
+<label>Interesse</label>
+<input class="input" id="leadInteresse">
+</div>
+
+<div class="form-group">
+<label>Valor da oportunidade</label>
+<input class="input" id="leadValor" type="number">
+</div>
+
+<div class="form-group">
+<label>Status</label>
+<select id="leadStatus">
+<option>Novo</option>
+<option>Contatado</option>
+<option>Interessado</option>
+<option>Proposta</option>
+<option>Negociação</option>
+<option>Venda</option>
+<option>Perdido</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Próximo follow-up</label>
+<input class="input" id="leadFollow" type="date">
+</div>
+
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" onclick="closeModal('leadModal')">Cancelar</button>
+<button class="btn" onclick="addLead()">Salvar lead</button>
+</div>
+
+</div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL FINANCEIRO -->
+<!-- ========================================================= -->
+
+<div class="modal" id="pagamentoModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+<h3>Novo recebimento</h3>
+<button onclick="closeModal('pagamentoModal')">×</button>
+</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Data</label>
+<input class="input" id="pagData" type="date">
+</div>
+
+<div class="form-group">
+<label>Cliente</label>
+<input class="input" id="pagCliente">
+</div>
+
+<div class="form-group">
+<label>Valor</label>
+<input class="input" id="pagValor" type="number">
+</div>
+
+<div class="form-group">
+<label>Vencimento</label>
+<input class="input" id="pagVenc" type="date">
+</div>
+
+<div class="form-group">
+<label>Status</label>
+<select id="pagStatus">
+<option>Recebido</option>
+<option>A receber</option>
+<option>Inadimplente</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Comissão (%)</label>
+<input class="input" id="pagComissao" type="number" value="0">
+</div>
+
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" onclick="closeModal('pagamentoModal')">Cancelar</button>
+<button class="btn" onclick="addPagamento()">Salvar</button>
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* =========================================================
+   N7 CRM ENGINE
+========================================================= */
+
+const STORAGE_KEY = "n7_crm_intelligence_v3";
+
+let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+    clientes:[],
+    contratos:[],
+    posts:[],
+    campanhas:[],
+    leads:[],
+    pagamentos:[]
+};
+
+/* ================= UTIL ================= */
+
+function todayISO(){
+
+    const d = new Date();
+
+    return d.getFullYear()+"-"+
+        String(d.getMonth()+1).padStart(2,"0")+"-"+
+        String(d.getDate()).padStart(2,"0");
+
+}
+
+function money(value){
+
+    return Number(value || 0).toLocaleString("pt-BR",{
+        style:"currency",
+        currency:"BRL"
+    });
+
+}
+
+function formatDate(date){
+
+    if(!date) return "-";
+
+    const p = String(date).split("-");
+
+    if(p.length !== 3) return date;
+
+    return `${p[2]}/${p[1]}/${p[0]}`;
+
+}
+
+function escapeHTML(str){
+
+    return String(str || "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+function save(){
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(db)
+    );
+
+    renderAll();
+
+}
+
+function whatsapp(phone,text=""){
+
+    let clean = String(phone || "")
+        .replace(/\D/g,"");
+
+    if(!clean) return;
+
+    if(clean.length <= 11){
+        clean = "55"+clean;
+    }
+
+    let url =
+        "https://wa.me/"+clean+
+        (text ? "?text="+encodeURIComponent(text) : "");
+
+    window.open(url,"_blank");
+
+}
+
+/* ================= NAVIGATION ================= */
+
+function showPage(id,btn){
+
+    document.querySelectorAll(".page")
+        .forEach(p=>p.classList.remove("active"));
+
+    const page = document.getElementById(id);
+
+    if(page) page.classList.add("active");
+
+    document.querySelectorAll(".menu button")
+        .forEach(b=>b.classList.remove("active"));
+
+    if(btn) btn.classList.add("active");
+
+    const titles = {
+
+        dashboard:"Dashboard",
+
+        clientes:"Clientes",
+
+        contratos:"Contratos",
+
+        conteudo:"Calendário de Conteúdo",
+
+        aprovacoes:"Aprovações",
+
+        trafego:"Tráfego Pago",
+
+        performance:"Performance",
+
+        vendas:"Vendas & CRM",
+
+        relatorios:"Relatórios",
+
+        financeiro:"Financeiro"
+
+    };
+
+    document.getElementById("topTitle")
+        .textContent = titles[id] || "N7 Company";
+
+    document.getElementById("sidebar")
+        .classList.remove("open");
+
+    window.scrollTo(0,0);
+
+}
+
+function toggleSidebar(){
+
+    document.getElementById("sidebar")
+        .classList.toggle("open");
+
+}
+
+function openModal(id){
+
+    document.getElementById(id)
+        .classList.add("show");
+
+}
+
+function closeModal(id){
+
+    document.getElementById(id)
+        .classList.remove("show");
+
+}
+
+function toggleFab(){
+
+    document.getElementById("fabMenu")
+        .classList.toggle("show");
+
+}
+
+/* ================= CLIENTES ================= */
+
+function addCliente(){
+
+    const nome =
+        document.getElementById("clienteNome").value.trim();
+
+    if(!nome){
+
+        alert("Informe o nome do cliente.");
+
+        return;
+
+    }
+
+    db.clientes.push({
+
+        id:Date.now(),
+
+        nome,
+
+        empresa:
+            document.getElementById("clienteEmpresa").value,
+
+        whatsapp:
+            document.getElementById("clienteWhatsapp").value,
+
+        plano:
+            document.getElementById("clientePlano").value,
+
+        valor:Number(
+            document.getElementById("clienteValor").value || 0
+        ),
+
+        status:
+            document.getElementById("clienteStatus").value,
+
+        data:todayISO()
+
+    });
+
+    closeModal("clienteModal");
+
+    clearModal("clienteModal");
+
+    save();
+
+}
+
+function deleteCliente(id){
+
+    if(!confirm("Excluir este cliente?")) return;
+
+    db.clientes =
+        db.clientes.filter(c=>c.id !== id);
+
+    save();
+
+}
+
+function renderClientes(){
+
+    const table =
+        document.getElementById("clientesTable");
+
+    if(!table) return;
+
+    const search =
+        String(
+            document.getElementById("clientSearch")?.value || ""
+        ).toLowerCase();
+
+    const list =
+        db.clientes.filter(c=>
+            `${c.nome} ${c.empresa}`
+            .toLowerCase()
+            .includes(search)
+        );
+
+    table.innerHTML = list.map(c=>`
+
+        <tr>
+
+            <td>
+                <strong>${escapeHTML(c.nome)}</strong>
+            </td>
+
+            <td>${escapeHTML(c.empresa)}</td>
+
+            <td>
+
+                ${
+                    c.whatsapp
+                    ?
+                    `<button
+                        class="btn btn-small whatsapp"
+                        onclick="whatsapp('${escapeHTML(c.whatsapp)}')">
+                        WhatsApp
+                    </button>`
+                    :
+                    "-"
+                }
+
+            </td>
+
+            <td>${escapeHTML(c.plano)}</td>
+
+            <td>${money(c.valor)}</td>
+
+            <td>
+                <span class="badge ${
+                    c.status==="Ativo" ? "green" :
+                    c.status==="Inadimplente" ? "red" : "yellow"
+                }">
+                    ${escapeHTML(c.status)}
+                </span>
+            </td>
+
+            <td>
+
+                <div class="actions">
+
+                    ${
+                        c.whatsapp
+                        ?
+                        `<button
+                            class="btn btn-small whatsapp"
+                            onclick="whatsapp('${escapeHTML(c.whatsapp)}','Olá ${escapeHTML(c.nome)}, tudo bem?')">
+                            💬
+                        </button>`
+                        : ""
+                    }
+
+                    <button
+                        class="btn btn-small btn-danger"
+                        onclick="deleteCliente(${c.id})">
+                        Excluir
+                    </button>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+    `).join("");
+
+}
+
+/* ================= CONTRATOS ================= */
+
+function addContrato(){
+
+    db.contratos.push({
+
+        id:Date.now(),
+
+        cliente:
+            document.getElementById("contratoCliente").value,
+
+        inicio:
+            document.getElementById("contratoInicio").value,
+
+        vencimento:
+            document.getElementById("contratoVencimento").value,
+
+        valor:Number(
+            document.getElementById("contratoValor").value || 0
+        ),
+
+        status:
+            document.getElementById("contratoStatus").value
+
+    });
+
+    closeModal("contratoModal");
+
+    clearModal("contratoModal");
+
+    save();
+
+}
+
+function deleteContrato(id){
+
+    if(!confirm("Excluir este contrato?")) return;
+
+    db.contratos =
+        db.contratos.filter(x=>x.id!==id);
+
+    save();
+
+}
+
+function renderContratos(){
+
+    const table =
+        document.getElementById("contratosTable");
+
+    table.innerHTML =
+        db.contratos.map(c=>`
+
+        <tr>
+
+            <td>${escapeHTML(c.cliente)}</td>
+
+            <td>${formatDate(c.inicio)}</td>
+
+            <td>${formatDate(c.vencimento)}</td>
+
+            <td>${money(c.valor)}</td>
+
+            <td>
+                <span class="badge green">
+                    ${escapeHTML(c.status)}
+                </span>
+            </td>
+
+            <td>
+                <button
+                    class="btn btn-small btn-danger"
+                    onclick="deleteContrato(${c.id})">
+                    Excluir
+                </button>
+            </td>
+
+        </tr>
+
+    `).join("");
+
+}
+
+/* ================= CONTEÚDO ================= */
+
+function addPost(){
+
+    db.posts.push({
+
+        id:Date.now(),
+
+        cliente:
+            document.getElementById("postCliente").value,
+
+        tema:
+            document.getElementById("postTema").value,
+
+        data:
+            document.getElementById("postData").value,
+
+        status:
+            document.getElementById("postStatus").value,
+
+        legenda:
+            document.getElementById("postLegenda").value
+
+    });
+
+    closeModal("conteudoModal");
+
+    clearModal("conteudoModal");
+
+    save();
+
+}
+
+function deletePost(id){
+
+    if(!confirm("Excluir esta publicação?")) return;
+
+    db.posts =
+        db.posts.filter(x=>x.id!==id);
+
+    save();
+
+}
+
+function approvePost(id){
+
+    const post =
+        db.posts.find(x=>x.id===id);
+
+    if(post){
+
+        post.status="Aprovado";
+
+        save();
+
+    }
+
+}
+
+function renderPosts(){
+
+    const table =
+        document.getElementById("aprovacoesTable");
+
+    const pending =
+        db.posts.filter(
+            p=>p.status==="Aguardando aprovação"
+        );
+
+    table.innerHTML =
+        pending.map(p=>`
+
+        <tr>
+
+            <td>${escapeHTML(p.cliente)}</td>
+
+            <td>${escapeHTML(p.tema)}</td>
+
+            <td>${formatDate(p.data)}</td>
+
+            <td>
+                <span class="badge yellow">
+                    ${escapeHTML(p.status)}
+                </span>
+            </td>
+
+            <td>
+
+                <div class="actions">
+
+                    <button
+                        class="btn btn-small btn-success"
+                        onclick="approvePost(${p.id})">
+                        Aprovar
+                    </button>
+
+                    <button
+                        class="btn btn-small btn-danger"
+                        onclick="deletePost(${p.id})">
+                        Excluir
+                    </button>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+    `).join("");
+
+    renderCalendar();
+
+}
+
+/* ================= CALENDÁRIO ================= */
+
+function renderCalendar(){
+
+    const container =
+        document.getElementById("calendarDays");
+
+    if(!container) return;
+
+    container.innerHTML="";
+
+    const now = new Date();
+
+    const year=now.getFullYear();
+
+    const month=now.getMonth();
+
+    const first =
+        new Date(year,month,1).getDay();
+
+    const days =
+        new Date(year,month+1,0).getDate();
+
+    for(let i=0;i<first;i++){
+
+        container.innerHTML += "<div></div>";
+
+    }
+
+    for(let d=1;d<=days;d++){
+
+        const date =
+            `${year}-${String(month+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+
+        const posts =
+            db.posts.filter(p=>p.data===date);
+
+        const events =
+            posts.map(p=>`
+
+                <div class="event">
+
+                    <strong>${escapeHTML(p.cliente)}</strong><br>
+
+                    ${escapeHTML(p.tema)}
+
+                    <br>
+
+                    <button
+                        class="btn btn-small btn-danger"
+                        style="margin-top:4px"
+                        onclick="deletePost(${p.id})">
+                        ×
+                    </button>
+
+                </div>
+
+            `).join("");
+
+        container.innerHTML += `
+
+            <div class="day ${date===todayISO()?"today":""}">
+
+                <div class="day-number">${d}</div>
+
+                ${events}
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+/* ================= TRÁFEGO ================= */
+
+function addCampanha(){
+
+    const data =
+        document.getElementById("campData").value
+        || todayISO();
+
+    db.campanhas.push({
+
+        id:Date.now(),
+
+        data,
+
+        nome:
+            document.getElementById("campNome").value,
+
+        cliente:
+            document.getElementById("campCliente").value,
+
+        investimento:Number(
+            document.getElementById("campInvest").value || 0
+        ),
+
+        leads:Number(
+            document.getElementById("campLeads").value || 0
+        ),
+
+        faturamento:Number(
+            document.getElementById("campFat").value || 0
+        )
+
+    });
+
+    closeModal("trafegoModal");
+
+    clearModal("trafegoModal");
+
+    save();
+
+}
+
+function deleteCampanha(id){
+
+    if(!confirm("Excluir este lançamento de tráfego?")) return;
+
+    db.campanhas =
+        db.campanhas.filter(x=>x.id!==id);
+
+    save();
+
+}
+
+function renderTrafego(){
+
+    let invest=0;
+
+    let leads=0;
+
+    let fat=0;
+
+    const table =
+        document.getElementById("trafegoTable");
+
+    table.innerHTML =
+        db.campanhas
+        .slice()
+        .reverse()
+        .map(c=>{
+
+            invest += Number(c.investimento||0);
+
+            leads += Number(c.leads||0);
+
+            fat += Number(c.faturamento||0);
+
+            const cpl =
+                c.leads
+                ? c.investimento/c.leads
+                : 0;
+
+            const roas =
+                c.investimento
+                ? c.faturamento/c.investimento
+                : 0;
+
+            return `
+
+            <tr>
+
+                <td>${formatDate(c.data)}</td>
+
+                <td>${escapeHTML(c.nome)}</td>
+
+                <td>${escapeHTML(c.cliente)}</td>
+
+                <td>${money(c.investimento)}</td>
+
+                <td>${c.leads}</td>
+
+                <td>${money(cpl)}</td>
+
+                <td>${money(c.faturamento)}</td>
+
+                <td>${roas.toFixed(2)}x</td>
+
+                <td>
+
+                    <button
+                        class="btn btn-small btn-danger"
+                        onclick="deleteCampanha(${c.id})">
+                        Excluir
+                    </button>
+
+                </td>
+
+            </tr>
+
+            `;
+
+        }).join("");
+
+    document.getElementById("trafInvest")
+        .textContent=money(invest);
+
+    document.getElementById("trafLeads")
+        .textContent=leads;
+
+    document.getElementById("trafCPL")
+        .textContent=money(leads ? invest/leads : 0);
+
+    document.getElementById("trafROAS")
+        .textContent=(invest ? fat/invest : 0).toFixed(2)+"x";
+
+}
+
+/* ================= LEADS ================= */
+
+function addLead(){
+
+    const nome =
+        document.getElementById("leadNome").value.trim();
+
+    if(!nome){
+
+        alert("Informe o nome do lead.");
+
+        return;
+
+    }
+
+    db.leads.push({
+
+        id:Date.now(),
+
+        data:
+            document.getElementById("leadData").value
+            || todayISO(),
+
+        nome,
+
+        whatsapp:
+            document.getElementById("leadWhatsapp").value,
+
+        interesse:
+            document.getElementById("leadInteresse").value,
+
+        valor:Number(
+            document.getElementById("leadValor").value || 0
+        ),
+
+        status:
+            document.getElementById("leadStatus").value,
+
+        follow:
+            document.getElementById("leadFollow").value
+
+    });
+
+    closeModal("leadModal");
+
+    clearModal("leadModal");
+
+    save();
+
+}
+
+function deleteLead(id){
+
+    if(!confirm("Excluir este lead?")) return;
+
+    db.leads =
+        db.leads.filter(x=>x.id!==id);
+
+    save();
+
+}
+
+function updateLeadStatus(id,status){
+
+    const lead =
+        db.leads.find(x=>x.id===id);
+
+    if(!lead) return;
+
+    lead.status=status;
+
+    save();
+
+}
+
+function renderLeads(){
+
+    const table =
+        document.getElementById("leadsTable");
+
+    const search =
+        String(
+            document.getElementById("leadSearch")?.value || ""
+        ).toLowerCase();
+
+    const list =
+        db.leads.filter(l=>
+            `${l.nome} ${l.interesse}`
+            .toLowerCase()
+            .includes(search)
+        );
+
+    let propostas=0;
+
+    let vendas=0;
+
+    let faturamento=0;
+
+    table.innerHTML =
+        list
+        .slice()
+        .reverse()
+        .map(l=>{
+
+            if(l.status==="Proposta") propostas++;
+
+            if(l.status==="Venda"){
+
+                vendas++;
+
+                faturamento+=Number(l.valor||0);
+
+            }
+
+            let badge="blue";
+
+            if(l.status==="Venda") badge="green";
+
+            if(l.status==="Perdido") badge="red";
+
+            if(l.status==="Proposta") badge="yellow";
+
+            return `
+
+            <tr>
+
+                <td>${formatDate(l.data)}</td>
+
+                <td>
+                    <strong>${escapeHTML(l.nome)}</strong>
+                </td>
+
+                <td>
+
+                    ${
+                        l.whatsapp
+                        ?
+                        `<button
+                            class="btn btn-small whatsapp"
+                            onclick="whatsapp('${escapeHTML(l.whatsapp)}','Olá ${escapeHTML(l.nome)}, tudo bem?')">
+                            💬 WhatsApp
+                        </button>`
+                        :
+                        "-"
+                    }
+
+                </td>
+
+                <td>${escapeHTML(l.interesse)}</td>
+
+                <td>
+
+                    <select
+                        style="width:130px;padding:7px"
+                        onchange="updateLeadStatus(${l.id},this.value)">
+
+                        ${[
+                            "Novo",
+                            "Contatado",
+                            "Interessado",
+                            "Proposta",
+                            "Negociação",
+                            "Venda",
+                            "Perdido"
+                        ].map(s=>
+                            `<option ${s===l.status?"selected":""}>${s}</option>`
+                        ).join("")}
+
+                    </select>
+
+                </td>
+
+                <td>${formatDate(l.follow)}</td>
+
+                <td>${money(l.valor)}</td>
+
+                <td>
+
+                    <button
+                        class="btn btn-small btn-danger"
+                        onclick="deleteLead(${l.id})">
+                        Excluir
+                    </button>
+
+                </td>
+
+            </tr>
+
+            `;
+
+        }).join("");
+
+    document.getElementById("salesLeads")
+        .textContent=db.leads.length;
+
+    document.getElementById("salesPropostas")
+        .textContent=db.leads.filter(
+            l=>l.status==="Proposta"
+        ).length;
+
+    document.getElementById("salesQtd")
+        .textContent=db.leads.filter(
+            l=>l.status==="Venda"
+        ).length;
+
+    document.getElementById("salesTotal")
+        .textContent=money(
+            db.leads
+            .filter(l=>l.status==="Venda")
+            .reduce((s,l)=>s+Number(l.valor||0),0)
+        );
+
+}
+
+/* ================= FINANCEIRO ================= */
+
+function addPagamento(){
+
+    db.pagamentos.push({
+
+        id:Date.now(),
+
+        data:
+            document.getElementById("pagData").value
+            || todayISO(),
+
+        cliente:
+            document.getElementById("pagCliente").value,
+
+        valor:Number(
+            document.getElementById("pagValor").value || 0
+        ),
+
+        vencimento:
+            document.getElementById("pagVenc").value,
+
+        status:
+            document.getElementById("pagStatus").value,
+
+        comissao:Number(
+            document.getElementById("pagComissao").value || 0
+        )
+
+    });
+
+    closeModal("pagamentoModal");
+
+    clearModal("pagamentoModal");
+
+    save();
+
+}
+
+function deletePagamento(id){
+
+    if(!confirm("Excluir este lançamento financeiro?")) return;
+
+    db.pagamentos =
+        db.pagamentos.filter(x=>x.id!==id);
+
+    save();
+
+}
+
+function renderFinanceiro(){
+
+    let recebido=0;
+
+    let receber=0;
+
+    let inadimplente=0;
+
+    let comissao=0;
+
+    const table =
+        document.getElementById("financeiroTable");
+
+    table.innerHTML =
+        db.pagamentos
+        .slice()
+        .reverse()
+        .map(p=>{
+
+            if(p.status==="Recebido")
+                recebido+=Number(p.valor||0);
+
+            if(p.status==="A receber")
+                receber+=Number(p.valor||0);
+
+            if(p.status==="Inadimplente")
+                inadimplente+=Number(p.valor||0);
+
+            comissao +=
+                Number(p.valor||0) *
+                (Number(p.comissao||0)/100);
+
+            let badge="blue";
+
+            if(p.status==="Recebido") badge="green";
+
+            if(p.status==="A receber") badge="yellow";
+
+            if(p.status==="Inadimplente") badge="red";
+
+            return `
+
+            <tr>
+
+                <td>${formatDate(p.data)}</td>
+
+                <td>${escapeHTML(p.cliente)}</td>
+
+                <td>${money(p.valor)}</td>
+
+                <td>${formatDate(p.vencimento)}</td>
+
+                <td>
+                    <span class="badge ${badge}">
+                        ${escapeHTML(p.status)}
+                    </span>
+                </td>
+
+                <td>
+                    ${money(
+                        p.valor*(p.comissao/100)
+                    )}
+                </td>
+
+                <td>
+
+                    <button
+                        class="btn btn-small btn-danger"
+                        onclick="deletePagamento(${p.id})">
+                        Excluir
+                    </button>
+
+                </td>
+
+            </tr>
+
+            `;
+
+        }).join("");
+
+    document.getElementById("finRecebido")
+        .textContent=money(recebido);
+
+    document.getElementById("finReceber")
+        .textContent=money(receber);
+
+    document.getElementById("finInadimplente")
+        .textContent=money(inadimplente);
+
+    document.getElementById("finComissao")
+        .textContent=money(comissao);
+
+}
+
+/* ================= DASHBOARD ================= */
+
+function calculateToday(){
+
+    const today=todayISO();
+
+    const campaigns =
+        db.campanhas.filter(
+            c=>c.data===today
+        );
+
+    const leads =
+        db.leads.filter(
+            l=>l.data===today
+        );
+
+    const sales =
+        leads.filter(
+            l=>l.status==="Venda"
+        );
+
+    const invest =
+        campaigns.reduce(
+            (s,c)=>s+Number(c.investimento||0),
+            0
+        );
+
+    const leadCount=leads.length;
+
+    const revenue =
+        sales.reduce(
+            (s,l)=>s+Number(l.valor||0),
+            0
+        );
+
+    const saleCount=sales.length;
+
+    const roas =
+        invest ? revenue/invest : 0;
+
+    const cpl =
+        leadCount ? invest/leadCount : 0;
+
+    const conversion =
+        leadCount
+        ? (saleCount/leadCount)*100
+        : 0;
+
+    const ticket =
+        saleCount
+        ? revenue/saleCount
+        : 0;
+
+    return {
+        invest,
+        leadCount,
+        revenue,
+        saleCount,
+        roas,
+        cpl,
+        conversion,
+        ticket
+    };
+
+}
+
+function renderDashboard(){
+
+    const active =
+        db.clientes.filter(
+            c=>c.status==="Ativo"
+        ).length;
+
+    const receita =
+        db.clientes
+        .filter(c=>c.status==="Ativo")
+        .reduce(
+            (s,c)=>s+Number(c.valor||0),
+            0
+        );
+
+    const faturamento =
+        db.leads
+        .filter(l=>l.status==="Venda")
+        .reduce(
+            (s,l)=>s+Number(l.valor||0),
+            0
+        );
+
+    const today=calculateToday();
+
+    document.getElementById("dashClientes")
+        .textContent=active;
+
+    document.getElementById("dashReceita")
+        .textContent=money(receita);
+
+    document.getElementById("dashLeads")
+        .textContent=db.leads.length;
+
+    document.getElementById("dashVendas")
+        .textContent=money(faturamento);
+
+    document.getElementById("todayInvest")
+        .textContent=money(today.invest);
+
+    document.getElementById("todayLeads")
+        .textContent=today.leadCount;
+
+    document.getElementById("todaySales")
+        .textContent=today.saleCount;
+
+    document.getElementById("todayRevenue")
+        .textContent=money(today.revenue);
+
+    document.getElementById("todayROAS")
+        .textContent=today.roas.toFixed(2)+"x";
+
+    document.getElementById("clientCount")
+        .textContent=db.clientes.length;
+
+    document.getElementById("dashboardClients")
+        .innerHTML =
+        db.clientes
+        .slice(-5)
+        .reverse()
+        .map(c=>`
+
+        <tr>
+
+            <td>${escapeHTML(c.nome)}</td>
+
+            <td>${escapeHTML(c.plano)}</td>
+
+            <td>
+                <span class="badge ${
+                    c.status==="Ativo"
+                    ? "green"
+                    : "red"
+                }">
+                    ${escapeHTML(c.status)}
+                </span>
+            </td>
+
+        </tr>
+
+        `).join("");
+
+    renderChart();
+
+}
+
+function renderChart(){
+
+    const chart =
+        document.getElementById("revenueChart");
+
+    const months=[];
+
+    const values=[];
+
+    const now=new Date();
+
+    for(let i=7;i>=0;i--){
+
+        const d =
+            new Date(
+                now.getFullYear(),
+                now.getMonth()-i,
+                1
+            );
+
+        const y=d.getFullYear();
+
+        const m=d.getMonth();
+
+        const value =
+            db.pagamentos
+            .filter(p=>{
+
+                if(!p.data) return false;
+
+                const pd=new Date(p.data+"T00:00:00");
+
+                return
+                    pd.getFullYear()===y &&
+                    pd.getMonth()===m &&
+                    p.status==="Recebido";
+
+            })
+            .reduce(
+                (s,p)=>s+Number(p.valor||0),
+                0
+            );
+
+        months.push(
+            d.toLocaleDateString(
+                "pt-BR",
+                {month:"short"}
+            )
+        );
+
+        values.push(value);
+
+    }
+
+    const max=Math.max(...values,1);
+
+    chart.innerHTML =
+        values.map((v,i)=>`
+
+        <div class="bar-wrap">
+
+            <div class="bar-value">
+                ${money(v)}
+            </div>
+
+            <div
+                class="bar"
+                style="height:${Math.max(
+                    5,
+                    (v/max)*170
+                )}px">
+            </div>
+
+            <div class="bar-label">
+                ${months[i]}
+            </div>
+
+        </div>
+
+        `).join("");
+
+}
+
+/* ================= PERFORMANCE ================= */
+
+function renderPerformance(){
+
+    const t=calculateToday();
+
+    document.getElementById("perfInvestDia")
+        .textContent=money(t.invest);
+
+    document.getElementById("perfLeadsDia")
+        .textContent=t.leadCount;
+
+    document.getElementById("perfVendasDia")
+        .textContent=t.saleCount;
+
+    document.getElementById("perfFatDia")
+        .textContent=money(t.revenue);
+
+    document.getElementById("perfCPLDia")
+        .textContent=money(t.cpl);
+
+    document.getElementById("perfConversaoDia")
+        .textContent=t.conversion.toFixed(1)+"%";
+
+    document.getElementById("perfTicketDia")
+        .textContent=money(t.ticket);
+
+    document.getElementById("funilLeads")
+        .textContent=t.leadCount;
+
+    document.getElementById("funilPropostas")
+        .textContent=
+            db.leads.filter(
+                l=>l.data===todayISO() &&
+                l.status==="Proposta"
+            ).length;
+
+    document.getElementById("funilVendas")
+        .textContent=t.saleCount;
+
+    document.getElementById("funilFaturamento")
+        .textContent=money(t.revenue);
+
+    let status="Aguardando dados de hoje.";
+
+    if(t.leadCount && t.saleCount){
+
+        status =
+            t.conversion >= 10
+            ? "📈 A conversão de hoje está forte."
+            : "⚠️ Existem leads, mas a conversão pode melhorar.";
+
+    }else if(t.leadCount){
+
+        status =
+            "🎯 Existem leads hoje. Foque no follow-up.";
+
+    }else if(t.invest){
+
+        status =
+            "📢 Existe investimento em tráfego, mas nenhum lead foi registrado hoje.";
+
+    }
+
+    document.getElementById("performanceSummary")
+        .innerHTML=`
+
+        <strong>Data:</strong>
+        ${formatDate(todayISO())}<br>
+
+        <strong>Investimento:</strong>
+        ${money(t.invest)}<br>
+
+        <strong>Leads:</strong>
+        ${t.leadCount}<br>
+
+        <strong>CPL:</strong>
+        ${money(t.cpl)}<br>
+
+        <strong>Vendas:</strong>
+        ${t.saleCount}<br>
+
+        <strong>Faturamento:</strong>
+        ${money(t.revenue)}<br>
+
+        <strong>ROAS:</strong>
+        ${t.roas.toFixed(2)}x<br>
+
+        <strong>Conversão:</strong>
+        ${t.conversion.toFixed(1)}%<br>
+
+        <strong>Status:</strong>
+        ${status}
+
+        `;
+
+}
+
+/* ================= RELATÓRIO ================= */
+
+function gerarRelatorio(){
+
+    const receita =
+        db.clientes
+        .filter(c=>c.status==="Ativo")
+        .reduce(
+            (s,c)=>s+Number(c.valor||0),
+            0
+        );
+
+    const invest =
+        db.campanhas.reduce(
+            (s,c)=>s+Number(c.investimento||0),
+            0
+        );
+
+    const leads=db.leads.length;
+
+    const vendas =
+        db.leads.filter(
+            l=>l.status==="Venda"
+        );
+
+    const faturamento =
+        vendas.reduce(
+            (s,l)=>s+Number(l.valor||0),
+            0
+        );
+
+    const roas =
+        invest ? faturamento/invest : 0;
+
+    const cpl =
+        leads ? invest/leads : 0;
+
+    document.getElementById("reportSummary")
+        .innerHTML=`
+
+        <strong>Clientes:</strong>
+        ${db.clientes.length}<br>
+
+        <strong>Clientes ativos:</strong>
+        ${db.clientes.filter(
+            c=>c.status==="Ativo"
+        ).length}<br>
+
+        <strong>Receita mensal:</strong>
+        ${money(receita)}<br>
+
+        <strong>Leads:</strong>
+        ${leads}<br>
+
+        <strong>Vendas:</strong>
+        ${vendas.length}<br>
+
+        <strong>Faturamento:</strong>
+        ${money(faturamento)}<br>
+
+        <strong>Investimento em tráfego:</strong>
+        ${money(invest)}<br>
+
+        <strong>CPL:</strong>
+        ${money(cpl)}<br>
+
+        <strong>ROAS:</strong>
+        ${roas.toFixed(2)}x
+
+        `;
+
+}
+
+/* ================= BACKUP ================= */
+
+function backupData(){
+
+    const blob =
+        new Blob(
+            [
+                JSON.stringify(
+                    db,
+                    null,
+                    2
+                )
+            ],
+            {
+                type:"application/json"
+            }
+        );
+
+    const url=
+        URL.createObjectURL(blob);
+
+    const a=
+        document.createElement("a");
+
+    a.href=url;
+
+    a.download=
+        "backup-n7-crm-"+todayISO()+".json";
+
+    a.click();
+
+    URL.revokeObjectURL(url);
+
+}
+
+/* ================= CLEAR MODAL ================= */
+
+function clearModal(id){
+
+    const modal =
+        document.getElementById(id);
+
+    if(!modal) return;
+
+    modal
+        .querySelectorAll("input,textarea")
+        .forEach(el=>{
+
+            if(el.type==="date"){
+
+                el.value="";
+
+            }else{
+
+                el.value="";
+
+            }
+
+        });
+
+}
+
+/* ================= RENDER ================= */
+
+function renderAll(){
+
+    renderClientes();
+
+    renderContratos();
+
+    renderPosts();
+
+    renderTrafego();
+
+    renderLeads();
+
+    renderFinanceiro();
+
+    renderDashboard();
+
+    renderPerformance();
+
+    gerarRelatorio();
+
+}
+
+/* ================= INIT ================= */
+
+document.addEventListener("DOMContentLoaded",()=>{
+
+    const dateInputs=[
+        "campData",
+        "leadData",
+        "pagData"
+    ];
+
+    dateInputs.forEach(id=>{
+
+        const el=document.getElementById(id);
+
+        if(el) el.value=todayISO();
+
+    });
+
+    renderAll();
+
+});
+
+/* Atualização automática dos indicadores */
+
+setInterval(()=>{
+
+    renderDashboard();
+
+    renderPerformance();
+
+},30000);
+
+</script>
+
+</body>
+</html>
